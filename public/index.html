@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortalFlow — Premium Document Suite</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Configure the PDF.js worker globally
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+</head>
+<body>
+    <div class="mesh-gradient-animated"></div>
+    
+    <nav class="top-nav">
+        <div class="logo">Portal<span>Flow</span></div>
+        <div class="nav-center">
+            <button id="tools-trigger" class="nav-link-btn">
+                All Tools <i data-lucide="chevron-down" class="icon-sm"></i>
+            </button>
+        </div>
+        <div class="nav-right">
+            <span class="security-tag"><i data-lucide="shield-check" class="icon-sm"></i> AES-256 Encryption</span>
+        </div>
+    </nav>
+
+    <div id="mega-menu" class="glass-mega-menu hidden">
+        <div class="menu-wrapper">
+            
+            <div class="menu-column">
+                <h4>Organize PDF</h4>
+                <ul>
+                    <li data-tool="merge-pdf"><div class="icon-box bg-orange"><i data-lucide="combine"></i></div> Merge PDF</li>
+                    <li data-tool="split-pdf"><div class="icon-box bg-orange"><i data-lucide="split-square-vertical"></i></div> Split PDF</li>
+                    <li data-tool="remove-pages"><div class="icon-box bg-orange"><i data-lucide="file-minus-2"></i></div> Remove pages</li>
+                    <li data-tool="extract-pages"><div class="icon-box bg-orange"><i data-lucide="file-output"></i></div> Extract pages</li>
+                    <li data-tool="organize-pdf"><div class="icon-box bg-orange"><i data-lucide="arrow-up-down"></i></div> Organize PDF</li>
+                    <li data-tool="scan-to-pdf"><div class="icon-box bg-orange"><i data-lucide="scan"></i></div> Scan to PDF</li>
+                </ul>
+            </div>
+
+            <div class="menu-column">
+                <h4>Optimize PDF</h4>
+                <ul>
+                    <li data-tool="compress-pdf"><div class="icon-box bg-green"><i data-lucide="minimize"></i></div> Compress PDF</li>
+                    <li data-tool="repair-pdf"><div class="icon-box bg-green"><i data-lucide="wrench"></i></div> Repair PDF</li>
+                    <li data-tool="ocr-pdf"><div class="icon-box bg-green"><i data-lucide="scan-text"></i></div> OCR PDF</li>
+                </ul>
+            </div>
+
+            <div class="menu-column">
+                <h4>Convert to PDF</h4>
+                <ul>
+                    <li data-tool="jpg-to-pdf"><div class="icon-box bg-yellow"><i data-lucide="image"></i></div> JPG to PDF</li>
+                    <li data-tool="word-to-pdf"><div class="icon-box bg-blue"><i data-lucide="file-text"></i></div> WORD to PDF</li>
+                    <li data-tool="ppt-to-pdf"><div class="icon-box bg-orange"><i data-lucide="presentation"></i></div> POWERPOINT to PDF</li>
+                    <li data-tool="excel-to-pdf"><div class="icon-box bg-green"><i data-lucide="table"></i></div> EXCEL to PDF</li>
+                    <li data-tool="html-to-pdf"><div class="icon-box bg-yellow"><i data-lucide="globe"></i></div> HTML to PDF</li>
+                </ul>
+            </div>
+
+            <div class="menu-column">
+                <h4>Convert from PDF</h4>
+                <ul>
+                    <li data-tool="pdf-to-jpg"><div class="icon-box bg-yellow"><i data-lucide="image-down"></i></div> PDF to JPG</li>
+                    <li data-tool="pdf-to-word"><div class="icon-box bg-blue"><i data-lucide="file-type-2"></i></div> PDF to WORD</li>
+                    <li data-tool="pdf-to-ppt"><div class="icon-box bg-orange"><i data-lucide="monitor-play"></i></div> PDF to POWERPOINT</li>
+                    <li data-tool="pdf-to-excel"><div class="icon-box bg-green"><i data-lucide="sheet"></i></div> PDF to EXCEL</li>
+                    <li data-tool="pdf-to-pdfa"><div class="icon-box bg-dark-blue"><i data-lucide="archive"></i></div> PDF to PDF/A</li>
+                </ul>
+            </div>
+
+            <div class="menu-column">
+                <h4>Edit PDF</h4>
+                <ul>
+                    <li data-tool="rotate-pdf"><div class="icon-box bg-purple"><i data-lucide="rotate-cw"></i></div> Rotate PDF</li>
+                    <li data-tool="add-page-numbers"><div class="icon-box bg-purple"><i data-lucide="hash"></i></div> Add page numbers</li>
+                    <li data-tool="add-watermark"><div class="icon-box bg-purple"><i data-lucide="stamp"></i></div> Add watermark</li>
+                    <li data-tool="crop-pdf"><div class="icon-box bg-purple"><i data-lucide="crop"></i></div> Crop PDF</li>
+                    <li data-tool="edit-pdf"><div class="icon-box bg-purple"><i data-lucide="pen-tool"></i></div> Edit PDF</li>
+                    <li data-tool="pdf-forms"><div class="icon-box bg-purple"><i data-lucide="form-input"></i></div> PDF Forms</li>
+                </ul>
+            </div>
+
+            <div class="menu-column">
+                <h4>PDF Security</h4>
+                <ul>
+                    <li data-tool="unlock-pdf"><div class="icon-box bg-dark-blue"><i data-lucide="unlock"></i></div> Unlock PDF</li>
+                    <li data-tool="protect-pdf"><div class="icon-box bg-dark-blue"><i data-lucide="lock"></i></div> Protect PDF</li>
+                    <li data-tool="sign-pdf"><div class="icon-box bg-dark-blue"><i data-lucide="file-signature"></i></div> Sign PDF</li>
+                    <li data-tool="redact-pdf"><div class="icon-box bg-dark-blue"><i data-lucide="eraser"></i></div> Redact PDF</li>
+                    <li data-tool="compare-pdf"><div class="icon-box bg-dark-blue"><i data-lucide="git-compare"></i></div> Compare PDF</li>
+                </ul>
+            </div>
+
+            <div class="menu-column highlight-col">
+                <h4>PDF Intelligence</h4>
+                <ul>
+                    <li data-tool="ai-summarizer"><div class="icon-box bg-purple"><i data-lucide="sparkles"></i></div> AI Summarizer</li>
+                    <li data-tool="translate-pdf"><div class="icon-box bg-purple"><i data-lucide="languages"></i></div> Translate PDF</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <main class="hero-section">
+        <header class="animate-fade-up delay-1">
+            <h1>Refine your documents. <br><span>Instantly.</span></h1>
+            <p>Select a tool above, or drop a file to auto-detect the best action.</p>
+        </header>
+
+        <div class="glass-card animate-fade-up delay-2" id="main-workflow">
+            <div class="drop-area" id="drop-zone">
+                <input type="file" id="file-input" hidden multiple>
+                <div class="inner-drop">
+                    <div class="icon-circle">
+                        <i data-lucide="upload-cloud"></i>
+                    </div>
+                    <h3>Upload files</h3>
+                    <p>or drag and drop them here</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

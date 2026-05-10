@@ -1,0 +1,75 @@
+/* --- Colorful Icon Boxes --- */
+.icon-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+/* Ensure the Lucide SVG inside the box is white and correctly sized */
+.icon-box i {
+    color: #ffffff;
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5; /* Makes the white icon slightly bolder to pop against the color */
+}
+
+/* On hover, slightly enlarge the colorful box */
+.menu-column li:hover .icon-box {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* --- Brand Color Palette (Matching your screenshot) --- */
+.bg-orange {
+    background: linear-gradient(135deg, #ff7a59, #ff5252);
+    box-shadow: 0 4px 10px rgba(255, 82, 82, 0.2);
+}
+
+.bg-green {
+    background: linear-gradient(135deg, #69db7c, #40c057);
+    box-shadow: 0 4px 10px rgba(64, 192, 87, 0.2);
+}
+
+.bg-blue {
+    background: linear-gradient(135deg, #4dabf7, #228be6);
+    box-shadow: 0 4px 10px rgba(34, 139, 230, 0.2);
+}
+
+.bg-yellow {
+    background: linear-gradient(135deg, #ffd43b, #fab005);
+    box-shadow: 0 4px 10px rgba(250, 176, 5, 0.2);
+}
+
+.bg-purple {
+    background: linear-gradient(135deg, #b197fc, #845ef7);
+    box-shadow: 0 4px 10px rgba(132, 94, 247, 0.2);
+}
+
+.bg-dark-blue {
+    background: linear-gradient(135deg, #4c6ef5, #364fc7);
+    box-shadow: 0 4px 10px rgba(54, 79, 199, 0.2);
+}
+
+/* Update the list styling from style.css to accommodate the new boxes */
+.menu-column li {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0.4rem;
+    border-radius: 8px;
+}
+
+.menu-column li:hover {
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.03); /* Subtle background highlight instead of text color change */
+}
